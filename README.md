@@ -8,13 +8,11 @@ It runs offline, has no dependencies and needs no API key.
 
 ## Use it
 
-It is not on PyPI yet, so run it from GitHub:
-
 ```bash
-uvx --from git+https://github.com/aivoicedb/aivoicedb-audit-python aivoicedb-audit .
+uvx aivoicedb-audit .
 ```
 
-Or install it with `pip install git+https://github.com/aivoicedb/aivoicedb-audit-python`.
+Or install it with `pip install aivoicedb-audit`.
 
 ```text
 app/tts.py:12:13 Sarah EXAVITQu4vr4xnSDxMaL expires December 31, 2026. Use Talia OZ0L6eISlOejga3XjDFt

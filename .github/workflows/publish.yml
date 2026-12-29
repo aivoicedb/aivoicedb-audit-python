@@ -1,7 +1,6 @@
 # Publishes to PyPI with trusted publishing, so no token is stored here.
-# First add a pending publisher on PyPI: project aivoicedb-audit, owner aivoicedb,
-# repository aivoicedb-audit-python, workflow publish.yml, environment pypi.
-# Before the first release, change the install steps in README.md to PyPI.
+# The trusted publisher on PyPI is set to owner aivoicedb, repository
+# aivoicedb-audit-python, workflow publish.yml, environment pypi.
 name: Publish
 on:
   release:
