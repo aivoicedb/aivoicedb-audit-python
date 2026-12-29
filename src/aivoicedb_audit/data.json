@@ -1,0 +1,497 @@
+{
+ "checked": "2026-12-28",
+ "ids": {
+  "nPczCjzI2devNBz1zQrb": {
+   "name": "Brian",
+   "status": "expiring",
+   "replacement_id": "8dEUmyPMdDdK91vboYih",
+   "replacement_name": "Sawyer",
+   "guide": "https://aivoicedb.com/replace/brian"
+  },
+  "TX3LPaxmHKxFdv7VOQHJ": {
+   "name": "Liam",
+   "status": "expiring",
+   "replacement_id": "ktkP7Nsj67dw2zcplQYt",
+   "replacement_name": "Lawrence",
+   "guide": "https://aivoicedb.com/replace/liam"
+  },
+  "CwhRBWXzGAHq8TQ4Fs17": {
+   "name": "Roger",
+   "status": "expiring",
+   "replacement_id": "gOupLcAkjEnguROwi4oS",
+   "replacement_name": "Darian",
+   "guide": "https://aivoicedb.com/replace/roger"
+  },
+  "bIHbv24MWmeRgasZH58o": {
+   "name": "Will",
+   "status": "expiring",
+   "replacement_id": "7QN34D2r3hCNwbOYIeK0",
+   "replacement_name": "Warren",
+   "guide": "https://aivoicedb.com/replace/will"
+  },
+  "cjVigY5qzO86Huf0OWal": {
+   "name": "Eric",
+   "status": "expiring",
+   "replacement_id": "l7kNoIfnJKPg7779LI2t",
+   "replacement_name": "Eddie",
+   "guide": "https://aivoicedb.com/replace/eric"
+  },
+  "iP95p4xoKVk53GoZ742B": {
+   "name": "Chris",
+   "status": "expiring",
+   "replacement_id": "AaOhDHYJ1XLZk74lXhdE",
+   "replacement_name": "Caleb",
+   "guide": "https://aivoicedb.com/replace/chris"
+  },
+  "pqHfZKP75CvOlQylNhV4": {
+   "name": "Bill",
+   "status": "expiring",
+   "replacement_id": "FrS6cKLB1wg4WYgPa9GW",
+   "replacement_name": "Wyatt",
+   "guide": "https://aivoicedb.com/replace/bill"
+  },
+  "SOYHLrjzK2X1ezoPC6cr": {
+   "name": "Harry",
+   "status": "expiring",
+   "replacement_id": "10NkTYmU7tSz3Kkl3Lex",
+   "replacement_name": "Kaelen",
+   "guide": "https://aivoicedb.com/replace/harry"
+  },
+  "N2lVS1w4EtoT3dr4eOWO": {
+   "name": "Callum",
+   "status": "expiring",
+   "replacement_id": "5OSluWlAJntR1KG2pWaB",
+   "replacement_name": "Callum",
+   "guide": "https://aivoicedb.com/replace/callum"
+  },
+  "JBFqnCBsd6RMkjVDRZzb": {
+   "name": "George",
+   "status": "expiring",
+   "replacement_id": "6WwXjDDEMyNmFG95zycZ",
+   "replacement_name": "Eldrin",
+   "guide": "https://aivoicedb.com/replace/george"
+  },
+  "onwK4e9ZLuTAKqWW03F9": {
+   "name": "Daniel",
+   "status": "expiring",
+   "replacement_id": "fnYMz3F5gMEDGMWcH1ex",
+   "replacement_name": "Finley",
+   "guide": "https://aivoicedb.com/replace/daniel"
+  },
+  "IKne3meq5aSn9XLyUdCD": {
+   "name": "Charlie",
+   "status": "expiring",
+   "replacement_id": "jSuBIjxMKhqIfb0wCK1F",
+   "replacement_name": "Baxter",
+   "guide": "https://aivoicedb.com/replace/charlie"
+  },
+  "EXAVITQu4vr4xnSDxMaL": {
+   "name": "Sarah",
+   "status": "expiring",
+   "replacement_id": "OZ0L6eISlOejga3XjDFt",
+   "replacement_name": "Talia",
+   "guide": "https://aivoicedb.com/replace/sarah"
+  },
+  "cgSgspJ2msm6clMCkdW9": {
+   "name": "Jessica",
+   "status": "expiring",
+   "replacement_id": "g7LVvkPWALzPxOQbF6OE",
+   "replacement_name": "Jade",
+   "guide": "https://aivoicedb.com/replace/jessica"
+  },
+  "FGY2WhTYpPnrIDTdsKH5": {
+   "name": "Laura",
+   "status": "expiring",
+   "replacement_id": "WQP7cQUF5aAS6Axh5yaa",
+   "replacement_name": "Elara",
+   "guide": "https://aivoicedb.com/replace/laura"
+  },
+  "XrExE9yKIg1WjnnlVkGX": {
+   "name": "Matilda",
+   "status": "expiring",
+   "replacement_id": "QtY3JBOUKEB5xzrRfOKc",
+   "replacement_name": "Maisie",
+   "guide": "https://aivoicedb.com/replace/matilda"
+  },
+  "SAz9YHcvj6GT2YYXdXww": {
+   "name": "River",
+   "status": "expiring",
+   "replacement_id": "dvbL7qkNGZY1IqPGZAjM",
+   "replacement_name": "Elowen",
+   "guide": "https://aivoicedb.com/replace/river"
+  },
+  "Xb7hH8MSUJpSbSDYk0k2": {
+   "name": "Alice",
+   "status": "expiring",
+   "replacement_id": "BFd5oBc2DDna33pSi4Gf",
+   "replacement_name": "Alicia",
+   "guide": "https://aivoicedb.com/replace/alice"
+  },
+  "pFZP5JQG7iQjIQuC4Bku": {
+   "name": "Lily",
+   "status": "expiring",
+   "replacement_id": "22N9cF8z0o7y23njdyaY",
+   "replacement_name": "Florence",
+   "guide": "https://aivoicedb.com/replace/lily"
+  },
+  "fs2OqxduwXgp9foh2xjK": {
+   "name": "Callum replacement",
+   "status": "broken",
+   "replacement_id": "5OSluWlAJntR1KG2pWaB",
+   "replacement_name": "Callum",
+   "guide": "https://aivoicedb.com/replace/callum"
+  },
+  "pNInz6obpgDQGcFmaJgB": {
+   "name": "Adam",
+   "status": "expiring",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/pNInz6obpgDQGcFmaJgB"
+  },
+  "hpp4J3VqNfWAUOO0d1Us": {
+   "name": "Bella",
+   "status": "expiring",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/hpp4J3VqNfWAUOO0d1Us"
+  },
+  "ErXwobaYiN019PkySvjV": {
+   "name": "Antoni",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/ErXwobaYiN019PkySvjV",
+   "now_returns": "Adam",
+   "now_returns_id": null
+  },
+  "9BWtsMINqrJLrRacOk9x": {
+   "name": "Aria",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/9BWtsMINqrJLrRacOk9x",
+   "now_returns": "Zoe",
+   "now_returns_id": null
+  },
+  "VR6AewLTigWG4xSOukaG": {
+   "name": "Arnold",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/VR6AewLTigWG4xSOukaG",
+   "now_returns": "Adam",
+   "now_returns_id": null
+  },
+  "XB0fDUnXU5powFXDhCwa": {
+   "name": "Charlotte",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/XB0fDUnXU5powFXDhCwa",
+   "now_returns": "Helen",
+   "now_returns_id": null
+  },
+  "2EiwWnXFnvU5JabPnv8n": {
+   "name": "Clyde",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/2EiwWnXFnvU5JabPnv8n",
+   "now_returns": "Kaelen",
+   "now_returns_id": "10NkTYmU7tSz3Kkl3Lex"
+  },
+  "CYw3kZ02Hs0563khs1Fj": {
+   "name": "Dave",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/CYw3kZ02Hs0563khs1Fj",
+   "now_returns": "Geoffrey",
+   "now_returns_id": null
+  },
+  "AZnzlk1XvdvUeBnXmlld": {
+   "name": "Domi",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/AZnzlk1XvdvUeBnXmlld",
+   "now_returns": "Elara",
+   "now_returns_id": "WQP7cQUF5aAS6Axh5yaa"
+  },
+  "ThT5KcBeYPX3keUQqHPh": {
+   "name": "Dorothy",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/ThT5KcBeYPX3keUQqHPh",
+   "now_returns": "Evelyn",
+   "now_returns_id": null
+  },
+  "29vD33N1CtxCmqQRPOHJ": {
+   "name": "Drew",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/29vD33N1CtxCmqQRPOHJ",
+   "now_returns": "Wyatt",
+   "now_returns_id": "FrS6cKLB1wg4WYgPa9GW"
+  },
+  "MF3mGyEYCl7XYWbV9V6O": {
+   "name": "Elli",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/MF3mGyEYCl7XYWbV9V6O",
+   "now_returns": "Peter",
+   "now_returns_id": null
+  },
+  "LcfcDJNUP1GQjkzn1xUU": {
+   "name": "Emily",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/LcfcDJNUP1GQjkzn1xUU",
+   "now_returns": "Clara",
+   "now_returns_id": null
+  },
+  "g5CIjZEefAph4nQFvHAz": {
+   "name": "Ethan",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/g5CIjZEefAph4nQFvHAz",
+   "now_returns": "Tom",
+   "now_returns_id": null
+  },
+  "D38z5RcWu1voky8WS1ja": {
+   "name": "Fin",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/D38z5RcWu1voky8WS1ja",
+   "now_returns": "Peter",
+   "now_returns_id": null
+  },
+  "jsCqWAovK2LkecY7zXl4": {
+   "name": "Freya",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/jsCqWAovK2LkecY7zXl4",
+   "now_returns": "Maisie",
+   "now_returns_id": "QtY3JBOUKEB5xzrRfOKc"
+  },
+  "jBpfuIE2acCO8z3wKNLl": {
+   "name": "Gigi",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/jBpfuIE2acCO8z3wKNLl",
+   "now_returns": "Maisie",
+   "now_returns_id": "QtY3JBOUKEB5xzrRfOKc"
+  },
+  "zcAOhNBS3c14rBihAFp1": {
+   "name": "Giovanni",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/zcAOhNBS3c14rBihAFp1",
+   "now_returns": "Mathis",
+   "now_returns_id": null
+  },
+  "z9fAnlkpzviPz146aGWa": {
+   "name": "Glinda",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/z9fAnlkpzviPz146aGWa",
+   "now_returns": "Janet",
+   "now_returns_id": null
+  },
+  "oWAxZDx7w5VEj9dCyTzz": {
+   "name": "Grace",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/oWAxZDx7w5VEj9dCyTzz",
+   "now_returns": "Riley",
+   "now_returns_id": null
+  },
+  "ZQe5CZNOzWyzPSCn5a3c": {
+   "name": "James",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/ZQe5CZNOzWyzPSCn5a3c",
+   "now_returns": "Finley",
+   "now_returns_id": "fnYMz3F5gMEDGMWcH1ex"
+  },
+  "bVMeCyTHy58xNoL34h3p": {
+   "name": "Jeremy",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/bVMeCyTHy58xNoL34h3p",
+   "now_returns": "Craig",
+   "now_returns_id": null
+  },
+  "t0jbNlBVZ17f02VDIeMI": {
+   "name": "Jessie",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/t0jbNlBVZ17f02VDIeMI",
+   "now_returns": "Julian",
+   "now_returns_id": null
+  },
+  "Zlb1dXrM653N07WRdFW3": {
+   "name": "Joseph",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/Zlb1dXrM653N07WRdFW3",
+   "now_returns": "Goliath",
+   "now_returns_id": null
+  },
+  "TxGEqnHWrfWFTfGW9XjX": {
+   "name": "Josh",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/TxGEqnHWrfWFTfGW9XjX",
+   "now_returns": "Craig",
+   "now_returns_id": null
+  },
+  "flq6f7yk4E4fJM5XTYuZ": {
+   "name": "Michael",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/flq6f7yk4E4fJM5XTYuZ",
+   "now_returns": "Robert",
+   "now_returns_id": null
+  },
+  "zrHiDhphv9ZnVXBqCLjz": {
+   "name": "Mimi",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/zrHiDhphv9ZnVXBqCLjz",
+   "now_returns": "Brenna",
+   "now_returns_id": null
+  },
+  "piTKgcLEGmPE4e6mEKli": {
+   "name": "Nicole",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/piTKgcLEGmPE4e6mEKli",
+   "now_returns": "Clara",
+   "now_returns_id": null
+  },
+  "ODq5zmih8GrVes37Dizd": {
+   "name": "Patrick",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/ODq5zmih8GrVes37Dizd",
+   "now_returns": "Lawrence",
+   "now_returns_id": "ktkP7Nsj67dw2zcplQYt"
+  },
+  "5Q0t7uMcjvnagumLfvZi": {
+   "name": "Paul",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/5Q0t7uMcjvnagumLfvZi",
+   "now_returns": "Wyatt",
+   "now_returns_id": "FrS6cKLB1wg4WYgPa9GW"
+  },
+  "21m00Tcm4TlvDq8ikWAM": {
+   "name": "Rachel",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/21m00Tcm4TlvDq8ikWAM",
+   "now_returns": "Janet",
+   "now_returns_id": null
+  },
+  "yoZ06aMxZJJ28mfd3POQ": {
+   "name": "Sam",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/yoZ06aMxZJJ28mfd3POQ",
+   "now_returns": "Riley",
+   "now_returns_id": null
+  },
+  "pMsXgVXv3BLzUgSXRplE": {
+   "name": "Serena",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/pMsXgVXv3BLzUgSXRplE",
+   "now_returns": "Janet",
+   "now_returns_id": null
+  },
+  "GBv7mTt0atIp3Br8iCZE": {
+   "name": "Thomas",
+   "status": "rerouted",
+   "replacement_id": null,
+   "replacement_name": null,
+   "guide": "https://aivoicedb.com/fix/GBv7mTt0atIp3Br8iCZE",
+   "now_returns": "Tom",
+   "now_returns_id": null
+  }
+ },
+ "voices": {
+  "apOzcbHULxCnvWfHPd41": {
+   "name": "Tim Hook",
+   "slug": "tim-hook",
+   "use": "YouTube Shorts, Reels & Fast-Paced Storytelling",
+   "wpm": 215
+  },
+  "egdQA558M1sKeWXK6DIf": {
+   "name": "Marcus",
+   "slug": "marcus",
+   "use": "Daily Explainers, Tech/News Narration & Commercials",
+   "wpm": 206
+  },
+  "XXxEgZQUteXm4aqJs5PQ": {
+   "name": "Colby",
+   "slug": "colby",
+   "use": "Warm Southern Storytelling, History & Mentor Narration",
+   "wpm": 177
+  },
+  "8fcyCHOzlKDlxh1InJSf": {
+   "name": "Joseph",
+   "slug": "joseph",
+   "use": "Customer Service, Customer Support & AI Voice Agents (Vapi / Retell / 11Labs)",
+   "wpm": 177
+  },
+  "ev2kMR9ZJZZsemuogS5u": {
+   "name": "Jake",
+   "slug": "jake",
+   "use": "Dark Narration, True Crime, Mystery & Thriller Audiobooks",
+   "wpm": 193
+  },
+  "8IbUB2LiiCZ85IJAHNnZ": {
+   "name": "Don",
+   "slug": "don",
+   "use": "Long-Form Audiobooks, Documentaries & Serialized Social Stories",
+   "wpm": 161
+  },
+  "5OIl3MClvHTQsNIdLybn": {
+   "name": "Dean",
+   "slug": "dean",
+   "use": "Horror, Noir Mystery & Gritty Dark Narration",
+   "wpm": 157
+  },
+  "AKwz5NMYNqYa2epAwn6M": {
+   "name": "Summer",
+   "slug": "summer",
+   "use": "ASMR, Sleep Stories & Guided Meditation",
+   "wpm": 125
+  }
+ }
+}

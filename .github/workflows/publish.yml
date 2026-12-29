@@ -1,0 +1,30 @@
+# Publishes to PyPI with trusted publishing, so no token is stored here.
+# First add a pending publisher on PyPI: project aivoicedb-audit, owner aivoicedb,
+# repository aivoicedb-audit-python, workflow publish.yml, environment pypi.
+# Before the first release, change the install steps in README.md to PyPI.
+name: Publish
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv build
+      - name: Test the built wheel and check that the tag matches its version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          uv run --isolated --no-project --with pytest --with dist/*.whl pytest -q
+          version="$(uv run --isolated --no-project --with dist/*.whl aivoicedb-audit --version | cut -d' ' -f1)"
+          test "$TAG" = "v$version"
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

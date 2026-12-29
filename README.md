@@ -1,0 +1,67 @@
+# aivoicedb-audit
+
+Find old ElevenLabs voice IDs in your code before they stop working.
+
+ElevenLabs Default voices such as Sarah, Brian and George expire on **December 31, 2026**. Older ones such as Rachel and Josh were removed earlier, and their IDs now return a different voice with no error. This tool finds 54 of these IDs and shows what to use instead.
+
+It runs offline, has no dependencies and needs no API key.
+
+## Use it
+
+It is not on PyPI yet, so run it from GitHub:
+
+```bash
+uvx --from git+https://github.com/aivoicedb/aivoicedb-audit-python aivoicedb-audit .
+```
+
+Or install it with `pip install git+https://github.com/aivoicedb/aivoicedb-audit-python`.
+
+```text
+app/tts.py:12:13 Sarah EXAVITQu4vr4xnSDxMaL expires December 31, 2026. Use Talia OZ0L6eISlOejga3XjDFt
+app/tts.py:19:13 Rachel 21m00Tcm4TlvDq8ikWAM already returns a different voice, Janet. Choose one yourself
+2 files scanned, 2 old IDs found
+```
+
+| Command | What it does |
+| --- | --- |
+| `aivoicedb-audit .` | List old IDs in this folder |
+| `aivoicedb-audit . --json` | The same, as JSON |
+| `aivoicedb-audit . --fix --dry-run` | Show what would change, write nothing |
+| `aivoicedb-audit . --fix` | Replace expiring IDs in place |
+
+It exits with 0 when nothing is left to do, 1 when IDs need attention and 2 on an error, so it can run in CI.
+
+## Before you use `--fix`
+
+- Commit first. It replaces every match, including ones in comments and tests.
+- The replacements are different speakers. Listen to them first.
+- The replacements are Voice Library voices, which need a paid ElevenLabs plan over the API. A Free key gets a 402 `paid_plan_required` error.
+- Do not run it on Retell exports. Retell gives each voice its own ID.
+- Callum's replacement is a Voice Library voice with the same name from a different publisher. The ID in ElevenLabs' own table returns `voice_not_found`.
+- Adam, Bella and the older rerouted voices are left alone, because ElevenLabs lists no replacement for them or already sends a different voice.
+
+It skips links, binary files, files that are not UTF-8 (such as UTF-16 files from Windows PowerShell), files over 2 MB, and folders such as `node_modules` and `.venv`. It only finds IDs written out in full.
+
+## Use it from Python
+
+```python
+from aivoicedb_audit import lookup, pick_voice
+
+lookup("EXAVITQu4vr4xnSDxMaL")["replacement_id"]  # 'OZ0L6eISlOejga3XjDFt'
+lookup("anything-else")  # None
+
+voice = pick_voice("ai-receptionist")
+voice["voice_id"], voice["words_per_minute"]  # ('8fcyCHOzlKDlxh1InJSf', 177)
+```
+
+`lookup` gives the replacement ElevenLabs lists, except for Callum (see above). For an older voice that ElevenLabs already reroutes, `replacement_id` is `None` and `now_returns` names the voice you get today.
+
+`pick_voice` is different. It returns a voice from our own catalog, which we promote and may earn rewards from. These voices need a paid ElevenLabs plan over the API too. Choose from `ai-receptionist`, `audiobook`, `explainer`, `history`, `horror`, `shorts`, `sleep-story` or `true-crime`.
+
+## Who makes this
+
+AIVoiceDB is independent and not affiliated with ElevenLabs. It creates and promotes some catalog voices and may earn rewards when you use those voices.
+
+There is an npm version too: `npx aivoicedb-audit .`. The full table is at [aivoicedb.com/dec-31](https://aivoicedb.com/dec-31).
+
+MIT license.
