@@ -7,7 +7,7 @@ import re
 from importlib.resources import files
 from typing import Any
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = ["CHECKED", "DISCLOSURE", "find_ids", "fix_text", "fixable", "lookup", "pick_voice"]
 
 _DATA = json.loads(files(__package__).joinpath("data.json").read_text(encoding="utf-8"))
@@ -23,8 +23,8 @@ DISCLOSURE = (
 
 # Our own pick for each job. ElevenLabs' replacements never come from this table.
 _PICKS = {
-    "ai-receptionist": "joseph",
-    "audiobook": "don",
+    "ai-receptionist": "marcus",
+    "audiobook": "colby",
     "explainer": "marcus",
     "horror": "dean",
     "history": "colby",

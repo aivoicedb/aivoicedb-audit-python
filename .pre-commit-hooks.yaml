@@ -1,0 +1,8 @@
+- id: aivoicedb-audit
+  name: Find old ElevenLabs voice IDs
+  description: Fails while the project still contains ElevenLabs voice IDs that expired, expire December 31, 2026 or now return a different voice.
+  entry: aivoicedb-audit
+  args: ["."]
+  language: python
+  pass_filenames: false
+  always_run: true

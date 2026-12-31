@@ -29,6 +29,20 @@ app/tts.py:19:13 Rachel 21m00Tcm4TlvDq8ikWAM already returns a different voice, 
 
 It exits with 0 when nothing is left to do, 1 when IDs need attention and 2 on an error, so it can run in CI.
 
+## Check every commit
+
+Add this to `.pre-commit-config.yaml` to block commits while old IDs remain:
+
+```yaml
+repos:
+  - repo: https://github.com/aivoicedb/aivoicedb-audit-python
+    rev: v0.1.1
+    hooks:
+      - id: aivoicedb-audit
+```
+
+It checks the whole project, not only the changed files, and changes nothing. For GitHub Actions, there is [dec31-audit-action](https://github.com/aivoicedb/dec31-audit-action).
+
 ## Before you use `--fix`
 
 - Commit first. It replaces every match, including ones in comments and tests.
@@ -49,12 +63,12 @@ lookup("EXAVITQu4vr4xnSDxMaL")["replacement_id"]  # 'OZ0L6eISlOejga3XjDFt'
 lookup("anything-else")  # None
 
 voice = pick_voice("ai-receptionist")
-voice["voice_id"], voice["words_per_minute"]  # ('8fcyCHOzlKDlxh1InJSf', 177)
+voice["voice_id"], voice["words_per_minute"]  # ('egdQA558M1sKeWXK6DIf', 206)
 ```
 
 `lookup` gives the replacement ElevenLabs lists, except for Callum (see above). For an older voice that ElevenLabs already reroutes, `replacement_id` is `None` and `now_returns` names the voice you get today.
 
-`pick_voice` is different. It returns a voice from our own catalog, which we promote and may earn rewards from. These voices need a paid ElevenLabs plan over the API too. Choose from `ai-receptionist`, `audiobook`, `explainer`, `history`, `horror`, `shorts`, `sleep-story` or `true-crime`.
+`pick_voice` is different. It returns a voice from our own catalog, which we promote and may earn rewards from. Marcus, Tim Hook and Colby use 2x credits on ElevenLabs, though this can vary by plan, and we earn more when you use them. These voices need a paid ElevenLabs plan over the API too. Choose from `ai-receptionist`, `audiobook`, `explainer`, `history`, `horror`, `shorts`, `sleep-story` or `true-crime`.
 
 ## Who makes this
 
