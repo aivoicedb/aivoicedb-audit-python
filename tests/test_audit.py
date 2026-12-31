@@ -218,3 +218,8 @@ def test_version_matches_the_package_file(capsys):
     with pytest.raises(SystemExit) as error:
         main(["--version"])
     assert error.value.code == 0 and audit.__version__ in capsys.readouterr().out
+
+
+def test_picks_match_the_site():
+    assert audit.pick_voice("ai-receptionist")["name"] == "Marcus"
+    assert audit.pick_voice("audiobook")["name"] == "Colby"
