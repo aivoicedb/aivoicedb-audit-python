@@ -76,13 +76,12 @@ _TYPED = re.compile(
     re.ASCII,
 )
 _BLOCK_TEXT = re.compile(r"[ \t]{0,20}[|>][-+\d]{0,2}[ \t]*(?:#[^\n]*)?(?=\r?\n|\n)", re.ASCII)
-_ROUTE = re.compile(r"(?::|-)[ \t]+\Z")
-_ROUTE_END = re.compile(r"/\*(?:[ \t]+#[^\n]*|[ \t]*\r?)(?:\n|\Z)")
+_LINE_START = re.compile(r"\n[ \t]*\Z")
 _LINE_END = re.compile(r"[ \t]*(?:#[^\n]*)?\r?(?:\n|\Z)")
 _JSON_TEXT = re.compile(r"\s*[\[{]")
 _CHOSEN = re.compile(r"\?\s*\Z")
-_INDEXED = re.compile(r"[\w$)\]]", re.ASCII)
-_NO_VALUE = re.compile(r"(?:|null|~|str|string|[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*)\Z")
+_INDEXED = re.compile(r"[\w$)\].]", re.ASCII)
+_NO_VALUE = re.compile(r"(?:|null|Null|~|str|string|[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*)\Z")
 # A plain word is a value only when it looks like one, or is all a YAML line holds. In code it is a variable.
 _PLAIN_VALUE = re.compile(r"openai-|11labs-|gpt-", re.IGNORECASE)
 _RETELL_WORDS = re.compile(r"openai-[a-z]|voice_model", re.IGNORECASE)
@@ -105,11 +104,12 @@ class _Block:
 
     __slots__ = (
         *("backups", "beside", "call", "indent", "key", "list_key"),
-        *("mains", "models", "parent", "voice_models"),
+        *("mains", "models", "more", "parent", "voice_models"),
     )
 
     def __init__(self, key: str, parent: _Block | None, indent: int | None, call: bool = False) -> None:
         self.key, self.parent, self.indent, self.call, self.list_key = key, parent, indent, call, ""
+        self.more = False
         self.mains: list[tuple[int, str]] = []
         self.backups: list[tuple[int, str]] = []
         self.voice_models: list[tuple[int, str]] = []
@@ -163,7 +163,15 @@ def _read(text: str) -> tuple[list[_Block], list[tuple[int, int]]]:
     blocked = {'"': 0, "'": 0, "`": 0}
     key = pending = ""
     yaml = False
-    unclosed: set[str] = set()
+    # Where each kind of comment next closes, and where the line ends, so no part is searched twice.
+    ahead: dict[str, int] = {}
+
+    def next_at(what: str, start: int) -> int:
+        if ahead.get(what, -1) < start:
+            found = text.find(what, start)
+            ahead[what] = len(text) if found < 0 else found
+        return ahead[what]
+
     at = 0
 
     def enter(name: str, indent: int | None, call: bool = False) -> _Block:
@@ -192,25 +200,18 @@ def _read(text: str) -> tuple[list[_Block], list[tuple[int, int]]]:
                 top.list_key = ""
             pending = ""
         elif token in ("/*", "<!--"):
-            if (
-                # path: /* is a route in YAML.
-                top.indent is not None
-                and _ROUTE_END.match(text[start : start + 40])
-                and _ROUTE.search(text[max(0, start - 20) : start])
-            ):
-                continue
             closer = "*/" if token == "/*" else "-->"
-            close = -1 if token in unclosed else text.find(closer, at)
-            if close < 0:
-                unclosed.add(token)
-            else:
+            close = next_at(closer, at)
+            # path: /v1/* is a route. In the middle of a line, a comment has to close on that line.
+            alone = token != "/*" or _LINE_START.search(text[max(0, start - 200) : start])
+            if close < len(text) and (alone or close < next_at("\n", at)):
                 skipped.append((start, close))
                 at = close + len(closer)
         elif first == "#" or token.startswith("//"):
             skipped.append((start, at))
         elif first in "{([":
             call = first == "(" or (first == "[" and bool(_INDEXED.match(text[start - 1])))
-            top, key = enter(key, None, call), ""
+            top, key = enter(key or (top.key if top.call else ""), None, call), ""
         elif first in "})]":
             block: _Block | None = top
             while block and block.indent is not None:
@@ -220,6 +221,7 @@ def _read(text: str) -> tuple[list[_Block], list[tuple[int, int]]]:
             if block and block.parent:
                 top = block.parent
         elif first in ",;":
+            top.more = True
             key = ""
         elif token.startswith("```"):
             # Each fenced example in Markdown is read on its own.
@@ -265,9 +267,11 @@ def _read(text: str) -> tuple[list[_Block], list[tuple[int, int]]]:
                     at, key = end, ""
                 continue
             name = key or (top.key if top.key == _LIST or top.call else "")
-            # Otherwise the setting may still follow, as in env.ID or "x". Names used to look a value up do not count.
+            # Otherwise the setting may still follow, as in env.ID or "x". The first thing in a lookup is its name.
             whole = key and yaml and top.indent is not None and _LINE_END.match(text, stop)
-            if name and ((quoted and (key or not top.call)) or whole or _PLAIN_VALUE.match(value)):
+            if name and (
+                (quoted and (key or not top.call or top.more)) or whole or _PLAIN_VALUE.match(value)
+            ):
                 top.add(name, start + quoted, value)
     return blocks, skipped
 
