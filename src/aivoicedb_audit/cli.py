@@ -12,7 +12,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-from . import CHECKED, __version__, find_ids, fix_text, fixable
+from . import CHECKED, __version__, find_ids, find_shutdowns, fix_text, fixable
 
 SKIP_DIRS = {
     ".git", ".hg", ".next", ".tox", ".venv", "__pycache__", "build", "dist",
@@ -103,6 +103,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("path", nargs="?", default=".", help="file or folder (default: this folder)")
     parser.add_argument("--json", action="store_true", help="print the results as JSON")
     parser.add_argument("--fix", action="store_true", help="replace expiring IDs in place")
+    parser.add_argument(
+        "--strict", action="store_true", help="exit 1 for OpenAI, Cartesia and Retell shutdowns too"
+    )
     parser.add_argument("--dry-run", action="store_true", help="with --fix, show changes but write nothing")
     parser.add_argument("--version", action="version", version=f"{__version__} (IDs checked {CHECKED})")
     args = parser.parse_args(argv)
@@ -125,6 +128,7 @@ def main(argv: list[str] | None = None) -> int:
     scanned = 0
     changed: list[str] = []
     findings: list[dict[str, Any]] = []
+    shutdowns: list[dict[str, Any]] = []
     try:
         for path in walk(target):
             text = read(path)
@@ -132,6 +136,7 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             scanned += 1
             hits = find_ids(text)
+            shutdowns += ({"file": str(path), **hit} for hit in find_shutdowns(text))
             write = args.fix and any(map(fixable, hits))
             if write:
                 if not args.dry_run:
@@ -146,12 +151,13 @@ def main(argv: list[str] | None = None) -> int:
             print("Already changed: " + ", ".join(changed), file=sys.stderr)
         return 2
 
-    code = 1 if any(not f["fixed"] for f in findings) else 0
+    code = 1 if any(not f["fixed"] for f in findings) or (args.strict and shutdowns) else 0
     if args.json:
         out: dict[str, Any] = {
             "scanned_files": scanned,
             "files_changed": 0 if args.dry_run else len(changed),
             "findings": findings,
+            "shutdowns": shutdowns,
         }
         if args.dry_run:
             out.update(dry_run=True, files_would_change=len(changed))
@@ -168,6 +174,26 @@ def main(argv: list[str] | None = None) -> int:
     if findings:
         print("The replacements are Voice Library voices, which need a paid ElevenLabs plan over the API.")
         print("Listen before you switch: https://aivoicedb.com/dec-31")
+    if shutdowns:
+        print(
+            f"\nOther speech models and voices with a shutdown date: {len(shutdowns)}. Nothing is changed for you."
+        )
+        explained = set()
+        for f in shutdowns:
+            verb = "stopped" if f["stopped"] else "stops"
+            print(
+                f"{f['file']}:{f['line']}:{f['column']} {f['value']} {verb} {f['date_label']}"
+                f" ({f['provider']}). Move to {f['move_to']}."
+            )
+            if f["rule"] not in explained:
+                explained.add(f["rule"])
+                print(f"    {f['note']} {f['source']}")
+        if not args.strict:
+            print("These do not change the exit code. Add --strict to fail on them.")
+    left = {f["voice_id"] for f in findings if not f["fixed"]} | {f["value"] for f in shutdowns}
+    if len(left) >= 3 and not os.environ.get("CI"):
+        print("\nWant it done for you? AIVoiceDB sells a flat-price migration pull request:")
+        print("https://aivoicedb.com/services?for=dec31_migration_audit&src=cli-report")
     return code
 
 

@@ -7,8 +7,19 @@ import re
 from importlib.resources import files
 from typing import Any
 
-__version__ = "0.1.1"
-__all__ = ["CHECKED", "DISCLOSURE", "find_ids", "fix_text", "fixable", "lookup", "pick_voice"]
+from .providers import find_shutdowns
+
+__version__ = "0.2.0"
+__all__ = [
+    "CHECKED",
+    "DISCLOSURE",
+    "find_ids",
+    "find_shutdowns",
+    "fix_text",
+    "fixable",
+    "lookup",
+    "pick_voice",
+]
 
 _DATA = json.loads(files(__package__).joinpath("data.json").read_text(encoding="utf-8"))
 _IDS: dict[str, dict[str, Any]] = _DATA["ids"]

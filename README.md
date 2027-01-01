@@ -2,7 +2,7 @@
 
 Find old ElevenLabs voice IDs in your code before they stop working.
 
-ElevenLabs Default voices such as Sarah, Brian and George expire on **December 31, 2026**. Older ones such as Rachel and Josh were removed earlier, and their IDs now return a different voice with no error. This tool finds 54 of these IDs and shows what to use instead.
+ElevenLabs Default voices such as Sarah, Brian and George had a **December 31, 2026** expiry date, and ElevenLabs says they can stop at any time in 2027. Older ones such as Rachel and Josh were removed earlier, and their IDs now return a different voice with no error. This tool finds 54 of these IDs and shows what to use instead.
 
 It runs offline, has no dependencies and needs no API key.
 
@@ -28,6 +28,12 @@ app/tts.py:19:13 Rachel 21m00Tcm4TlvDq8ikWAM already returns a different voice, 
 | `aivoicedb-audit . --fix` | Replace expiring IDs in place |
 
 It exits with 0 when nothing is left to do, 1 when IDs need attention and 2 on an error, so it can run in CI.
+
+## Other providers
+
+It also lists OpenAI, Cartesia and Retell speech models and voices with a shutdown date, such as `tts-1` (January 6, 2027), `gpt-realtime` (January 20, 2027) and OpenAI voices in Retell (January 25, 2027). Each line gives the date, what to move to and the vendor's notice.
+
+Only a whole quoted value, or the value of an `.env` or YAML line, counts. `--fix` never changes these, and they do not change the exit code unless you add `--strict`.
 
 ## Check every commit
 
