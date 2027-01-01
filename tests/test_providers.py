@@ -58,6 +58,13 @@ def test_a_large_file_is_read_quickly(end):
     assert time.perf_counter() - start < 10
 
 
+@pytest.mark.parametrize("bit", ["/* ", '\\"', "\\`", "'", "{", "# ", "a: |\n", '""" ', "x: "])
+def test_odd_input_stays_fast(bit):
+    start = time.perf_counter()
+    audit.find_shutdowns(bit * 200000 + " voice_model")
+    assert time.perf_counter() - start < 10
+
+
 def test_guide_link_and_notes(tmp_path, capsys):
     (tmp_path / "a.json").write_text(
         '{"voice_id":"openai-Alloy","response_engine":{"model":"gpt-4o"}}', encoding="utf-8"

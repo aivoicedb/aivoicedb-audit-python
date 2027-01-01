@@ -621,5 +621,253 @@
     "check": false
    }
   ]
+ },
+ {
+  "text": "{\"retell_llm\": {\"s2s_model\": \"gpt-realtime-2.1\"}, \"tts_agent\": {\"voice_id\": \"openai-Alloy\", \"response_engine\": {\"model\": \"gpt-4o\"}}}",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 78,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "const retell_llm = { s2s_model: \"gpt-realtime-2.1\" };\nconst ttsAgent = { voice_id: \"openai-Alloy\", response_engine: { model: \"gpt-4o\" } };\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 2,
+    "column": 31,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "const voice_id: string = \"openai-Alloy\";\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 27,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "voice_id: str = \"openai-Alloy\"\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 18,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "voice_id: Optional[str] = \"openai-Alloy\"\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 28,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "def f(voice_id: str | None = \"openai-Alloy\"): ...\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 31,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "const voice_id = process.env.VOICE_ID || \"openai-Alloy\";\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 43,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "voice_id = os.getenv(\"VOICE_ID\", \"openai-Alloy\")\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 35,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "voice_id = os.environ[\"VOICE_ID\"] or \"openai-Alloy\"\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 39,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "cfg = {\"timeout\": ms // 1000, \"voice_id\": \"openai-Alloy\"}\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 44,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "agent = {\n    \"voice_id\": \"openai-Alloy\",# s2s_model: \"gpt-realtime-2.1\"\n}\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 2,
+    "column": 18,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "include:\n  - **/*.js\nvoice_id: openai-Alloy\nexclude:\n  - **/*.ts\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 3,
+    "column": 11,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "curl -d '{\"voice_id\":\"openai-Alloy\"}' https://api.example.com\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 23,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "const cfg = { voice_id: useNew ? \"11labs-Adrian\" : \"openai-Alloy\" };\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 53,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "models:\n  # OpenAI\n  - tts-1\n",
+  "want": [
+   {
+    "value": "tts-1",
+    "provider": "OpenAI",
+    "line": 3,
+    "column": 5,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "\"wss://api.openai.com/v1/realtime?model=gpt-realtime\"",
+  "want": [
+   {
+    "value": "gpt-realtime",
+    "provider": "OpenAI",
+    "line": 1,
+    "column": 41,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "curl -d '{\"model\":\"tts-1\"}' https://api.example.com\n",
+  "want": [
+   {
+    "value": "tts-1",
+    "provider": "OpenAI",
+    "line": 1,
+    "column": 20,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "prompt: |\n  Say \"tts-1\" here\n  model: tts-1\n\nmodel: tts-1\n",
+  "want": [
+   {
+    "value": "tts-1",
+    "provider": "OpenAI",
+    "line": 5,
+    "column": 8,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "const voice_id = \"openai-Marin\";\nconst s2s_model: string = \"gpt-realtime-2.1\";\n",
+  "want": []
+ },
+ {
+  "text": "const x = 1; //TODO: \"tts-1\"\n",
+  "want": []
+ },
+ {
+  "text": "x = 1  #TODO: \"tts-1\"\n",
+  "want": []
+ },
+ {
+  "text": "const x = 1; /* model: \"tts-1\" */\n",
+  "want": []
+ },
+ {
+  "text": "/*\n  model: \"tts-1\"\n*/\n",
+  "want": []
+ },
+ {
+  "text": "\"\"\"\nmodel = \"tts-1\"\n\"\"\"\n",
+  "want": []
+ },
+ {
+  "text": "agent:\n  prompt: |\n    Example voice_id: openai-Alloy\n  voice_id: 11labs-Adrian\n",
+  "want": []
+ },
+ {
+  "text": "\"wss://api.openai.com/v1/realtime?model=gpt-realtime-2.1\"",
+  "want": []
  }
 ]

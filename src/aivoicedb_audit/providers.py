@@ -22,19 +22,19 @@ _BEFORE = re.compile(
     re.ASCII,
 )
 _AFTER = re.compile(r"""\s*(?:\Z|[^\w\s"'`]|(?<=\n)|(?:if|else|or|and|as|for)\b)""", re.ASCII)
-_COMMENT = re.compile(r"^\s*(?:#|//|/?\*|<!--)|\s(?:#|//)\s")
-_STRINGS = re.compile(r""""[^"\\\n]*(?:\\.[^"\\\n]*)*"|'[^'\\\n]*(?:\\.[^'\\\n]*)*'""")
+_IN_URL = re.compile(r"[?&]model=\Z")
+_URL_END = re.compile(r"""["'`&\s]|\Z""")
 _REST = re.compile(r"[ \t]*(?:#[^\n]*)?\r?(?:\n|\Z)")
 _KEY = re.compile(r"\s*(?:-\s+)?(?:export\s+)?[\w.-]+\s*[:=]\s*", re.ASCII)
 _ITEM = re.compile(r"\s*-\s+")
 _MODEL_LIST = re.compile(
-    r"(?:^|\n)[ \t]*(?:-[ \t]+)?[\w.-]*model[\w.-]*[ \t]*:[ \t]*(?:#[^\n]*)?\r?\n(?:[ \t]*-[ \t][^\n]*\n)*\Z",
+    r"(?:^|\n)[ \t]*(?:-[ \t]+)?[\w.-]*model[\w.-]*[ \t]*:[ \t]*(?:#[^\n]*)?\r?\n(?:[ \t]*(?:-[ \t]|#)[^\n]*\n)*\Z",
     re.IGNORECASE | re.ASCII,
 )
 
 
 def _is_value(text: str, start: int, end: int) -> bool:
-    """A quoted value in code, or the whole value of an .env or YAML line. Prose and comments do not count."""
+    """A quoted value in code, the model in a URL, or the whole value of an .env or YAML line."""
     # Only nearby text is read, so one huge line stays fast.
     near = text[max(0, start - 2000) : start]
     at = near.rfind("\n")
@@ -44,10 +44,10 @@ def _is_value(text: str, start: int, end: int) -> bool:
     before = near[at + 1 : -1] if quoted else near[at + 1 :]
     after = text[end + quoted : end + 200]
     if quoted:
-        if whole and _COMMENT.search(_STRINGS.sub("", before)):
-            return False
         if _BEFORE.search(before[-40:]) and _AFTER.match(after):
             return True
+    elif _IN_URL.search(before) and _URL_END.match(after):
+        return True
     if not whole or not _REST.match(after):
         return False
     if not quoted and _KEY.fullmatch(before):
@@ -56,19 +56,38 @@ def _is_value(text: str, start: int, end: int) -> bool:
     return bool(_ITEM.fullmatch(before) and _MODEL_LIST.search(text[max(0, line_start - 2000) : line_start]))
 
 
+# Floor division looks like a // comment, and **/*.js looks like the start of a block comment.
 _TOKEN = re.compile(
-    r'''"""[\s\S]*?"""|\'\'\'[\s\S]*?\'\'\'|"[^"\\\n]*(?:\\.[^"\\\n]*)*"|'[^'\\\n]*(?:\\.[^'\\\n]*)*\''''
-    r"""|`[^`\\]*(?:\\[\s\S][^`\\]*)*`|/\*[\s\S]*?\*/|(?<!:)//[^\n]*|(?<!\S)\#[^\n]*"""
+    r"""\"\"\"|\'\'\'|["'`]|(?<![*\w])/\*(?!\.)"""
+    r"""|(?<!:)//(?![ \t]*(?:\d+|[A-Za-z_][\w.]*)[ \t]*[,)\]}])[^\n]*|(?<![\w.&/:=-])\#[^\n]*"""
     r"""|[{}()\[\],;]|\n[ \t]*(?:-[ \t]+)?|[\w$][\w$./@-]*""",
     re.ASCII,
 )
-_IS_KEY = re.compile(r"\s{0,20}(?:=(?![=>])|:(?!:))")
+_BODY = {
+    '"': re.compile(r"""[^"\\\n]*(?:\\[^\n][^"\\\n]*)*"""),
+    "'": re.compile(r"""[^'\\\n]*(?:\\[^\n][^'\\\n]*)*"""),
+    "`": re.compile(r"""[^`\\]*(?:\\[\s\S][^`\\]*)*"""),
+}
+_IS_KEY = re.compile(r"\s{0,20}(?:=(?![=>])|\??:(?!:))")
+# voice_id: str = and voice_id: Optional[str] = still set voice_id.
+_TYPED = re.compile(
+    r"\s{0,20}\??:\s{0,20}[A-Za-z_][\w.]*(?:\[[^\]\n]{0,80}\]|<[^>\n]{0,80}>)?"
+    r"(?:\s?\|\s?[A-Za-z_]\w*){0,5}\s{0,20}=(?![=>])",
+    re.ASCII,
+)
+_BLOCK_TEXT = re.compile(r"[ \t]{0,20}[|>][-+\d]{0,2}[ \t]*\r?(?=\n)", re.ASCII)
+_JSON_TEXT = re.compile(r"\s*[\[{]")
+_CHOSEN = re.compile(r"\?\s*\Z")
+_INDEXED = re.compile(r"[\w$)\]]", re.ASCII)
+_SETTING_NAME = re.compile(r"[A-Z_]+\Z")
+_PLAIN_VALUE = re.compile(r"openai-|gpt-", re.IGNORECASE)
+_RETELL_WORDS = re.compile(r"openai-[a-z]|voice_model", re.IGNORECASE)
 _MODEL_HOME = {
     *("response_engine", "retell_llm", "conversation_flow", "model_config"),
     *("model_choice", "primary", "duplex", "llm"),
 }
 _SPEECH = re.compile(r"gpt-(?:live|realtime|4o-realtime|4o-mini-realtime)", re.IGNORECASE)
-_VOICE_KEY = re.compile(r"voiceId\Z|voice_id\Z|.*VOICE_ID\Z")
+_VOICE_KEY = re.compile(r"voiceId\Z|voice_id\Z|[\s\S]*VOICE_ID\Z")
 _OPENAI_VOICE = re.compile(r"openai-[\w-]{1,60}\Z", re.IGNORECASE | re.ASCII)
 _LIVE = {f"openai-{name}".lower() for name in _DATA["live_voices"]}
 _CHECK_MODEL = (
@@ -81,19 +100,12 @@ class _Block:
     """One pair of brackets, or one level of YAML indentation."""
 
     __slots__ = (
-        "backups",
-        "beside",
-        "indent",
-        "key",
-        "list_key",
-        "mains",
-        "models",
-        "parent",
-        "voice_models",
+        *("backups", "beside", "call", "indent", "key", "list_key"),
+        *("mains", "models", "parent", "voice_models"),
     )
 
-    def __init__(self, key: str, parent: _Block | None, indent: int | None) -> None:
-        self.key, self.parent, self.indent, self.list_key = key, parent, indent, ""
+    def __init__(self, key: str, parent: _Block | None, indent: int | None, call: bool = False) -> None:
+        self.key, self.parent, self.indent, self.call, self.list_key = key, parent, indent, call, ""
         self.mains: list[tuple[int, str]] = []
         self.backups: list[tuple[int, str]] = []
         self.voice_models: list[tuple[int, str]] = []
@@ -101,18 +113,22 @@ class _Block:
         self.beside: list[str] = []
 
     def add(self, name: str, index: int, value: str) -> None:
-        block: _Block | None = self
+        owner = self
+        while owner.parent and owner.call and owner.key == name:
+            owner = owner.parent
         if _VOICE_KEY.match(name):
-            self.mains.append((index, value))
+            # os.getenv("VOICE_ID", ...) names a setting, not a voice.
+            if not _SETTING_NAME.match(value):
+                owner.mains.append((index, value))
         elif name == _LIST:
-            owner = self
             while owner.parent and owner.key == name:
                 owner = owner.parent
             owner.backups.append((index, value))
         elif name == "voice_model":
-            self.voice_models.append((index, value))
+            owner.voice_models.append((index, value))
         elif name in ("s2s_model", "model"):
             # A model counts for the block it is in and for the agent that block configures.
+            block: _Block | None = owner
             while block:
                 block.models.append(value)
                 if block.key in ("retell_llm", "conversation_flow") and block.parent:
@@ -122,20 +138,37 @@ class _Block:
                 block = block.parent
 
 
-def _blocks(text: str) -> list[_Block]:
+def _skip_block_text(text: str, at: int, indent: int) -> int:
+    """Where the plain text after ``prompt: |`` ends."""
+    while at < len(text):
+        end = text.find("\n", at + 1)
+        end = len(text) if end < 0 else end
+        row = text[at + 1 : end]
+        if row.strip() and len(row) - len(row.lstrip()) <= indent:
+            break
+        at = end
+    return at
+
+
+def _read(text: str) -> tuple[list[_Block], list[tuple[int, int]]]:
+    """Split a file into blocks, one per pair of brackets or level of indentation, and note what is not code."""
     top = _Block("", None, 0)
     blocks = [top]
+    skipped: list[tuple[int, int]] = []
+    blocked = {'"': 0, "'": 0, "`": 0}
     key = pending = ""
+    closes = True
+    at = 0
 
-    def enter(name: str, indent: int | None) -> _Block:
-        blocks.append(_Block(name, top, indent))
+    def enter(name: str, indent: int | None, call: bool = False) -> _Block:
+        blocks.append(_Block(name, top, indent, call))
         return blocks[-1]
 
-    for match in _TOKEN.finditer(text):
-        token, first, end = match[0], match[0][0], match.end()
+    while match := _TOKEN.search(text, at):
+        token, first, start, at = match[0], match[0][0], match.start(), match.end()
         if first == "\n":
             # Outside brackets, indentation groups settings the way YAML does.
-            if top.indent is None or end >= len(text) or text[end] in "\r\n#":
+            if top.indent is None or at >= len(text) or text[at] in "\r\n#":
                 continue
             lead = token[1:]
             dash = lead.find("-")
@@ -152,50 +185,86 @@ def _blocks(text: str) -> list[_Block]:
             else:
                 top.list_key = ""
             pending = ""
-        elif first == "#" or token.startswith(("//", "/*")):
-            continue
+        elif token == "/*":
+            close = text.find("*/", at) if closes else -1
+            if close < 0:
+                closes = False
+            else:
+                skipped.append((start, close))
+                at = close + 2
+        elif first == "#" or token.startswith("//"):
+            skipped.append((start, at))
         elif first in "{([":
-            top, key = enter(key, None), ""
+            call = first == "(" or (first == "[" and bool(_INDEXED.match(text[start - 1])))
+            top, key = enter(key, None, call), ""
         elif first in "})]":
             block: _Block | None = top
             while block and block.indent is not None:
                 block = block.parent
+            # After a call, as in getenv("A") or "b", the same setting goes on.
+            key = block.key if block and block.call else ""
             if block and block.parent:
                 top = block.parent
-            key = ""
         elif first in ",;":
             key = ""
+        elif token in ('"""', "'''"):
+            close = text.find(token, at)
+            if close >= 0:
+                skipped.append((start, close))
+                at, key = close + 3, ""
         else:
-            quoted = first in "\"'`"
-            if (quoted and len(token) > 5 and token.startswith(first * 3)) or (
+            quoted = first in _BODY
+            value, stop = token, at
+            if quoted:
+                if start < blocked[first]:
+                    continue
+                body = _BODY[first].match(text, at)
+                stop = body.end() if body else at
+                if text[stop : stop + 1] != first:
+                    blocked[first] = stop
+                    continue
+                value = text[at:stop]
+                # JSON inside a shell command or a template: read what is in it.
+                if first != '"' and _JSON_TEXT.match(value):
+                    continue
+                stop += 1
+                at = stop
+            elif text[start - 1] in "\"'`":
                 # A word right after a quote is the rest of a string that was never closed.
-                not quoted and text[match.start() - 1] in "\"'`"
-            ):
                 key = ""
                 continue
-            value = token[1:-1] if quoted else token
-            if _IS_KEY.match(text, end):
-                key, pending = value.rsplit(".", 1)[-1], ""
+            colon = _TYPED.match(text, stop) or _IS_KEY.match(text, stop)
+            if colon and not _CHOSEN.search(text[max(0, start - 20) : start]):
+                key, pending, at = value.rsplit(".", 1)[-1], "", colon.end()
+                plain = _BLOCK_TEXT.match(text, at) if top.indent is not None else None
+                if plain and top.indent is not None:
+                    # prompt: | starts plain text that runs until the indentation ends.
+                    end = _skip_block_text(text, plain.end(), top.indent)
+                    skipped.append((at, end))
+                    at, key = end, ""
                 continue
-            if key or top.key == _LIST:
-                top.add(key or top.key, match.start() + quoted, value)
-            key = ""
-    return blocks
+            name = key or (top.key if top.key == _LIST or top.call else "")
+            # A plain word is a value in YAML. In code it is a variable, and the setting may still
+            # follow, as in env.ID or "x".
+            if name and (quoted or top.indent is not None or _PLAIN_VALUE.match(value)):
+                top.add(name, start + quoted, value)
+    return blocks, skipped
 
 
-def _retell_hits(source: str) -> dict[int, tuple[str, dict[str, Any]]]:
+def _retell_hits(blocks: list[_Block]) -> dict[int, tuple[str, dict[str, Any]]]:
     """Voices and voice models Retell is retiring, judged by the model set inside each agent's own block."""
     hits: dict[int, tuple[str, dict[str, Any]]] = {}
-    if not re.search(r"openai-[a-z]|voice_model", source, re.IGNORECASE):
-        return hits
     retell = _RULES["retell-openai-voices"]
-    for block in _blocks("\n" + source):
+    for block in blocks:
         retired = [x for x in block.voice_models if x[1] in ("gpt-4o-mini-tts", "tts-1")]
         mains = [x for x in block.mains if _OPENAI_VOICE.match(x[1]) and x[1].lower() not in _LIVE]
         backups = [x for x in block.backups if _OPENAI_VOICE.match(x[1])]
         if not (retired or mains or backups):
             continue
-        models = block.models + (block.parent.beside if block.parent else [])
+        models = block.models
+        if not models and block.key == "agent" and block.parent:
+            # agent_override keeps the model beside the agent object, not inside it.
+            models = block.parent.beside
         speech = any(map(_SPEECH.match, models)) or any(x[1].lower() in _LIVE for x in block.mains)
         several = len(block.mains) > 1
         if speech and not retired and not several:
@@ -213,8 +282,18 @@ def find_shutdowns(text: str, today: str | None = None) -> list[dict[str, Any]]:
     Nothing here is ever changed by ``--fix``.
     """
     today = today or datetime.now(timezone.utc).date().isoformat()
-    hits = _retell_hits(text)
-    for match in _MODEL.finditer(text):
+    models = list(_MODEL.finditer(text))
+    if not models and not _RETELL_WORDS.search(text):
+        return []
+    blocks, skipped = _read("\n" + text)
+    hits = _retell_hits(blocks)
+    part = 0
+    for match in models:
+        # Comments, docstrings and blocks of plain text do not count.
+        while part < len(skipped) and skipped[part][1] <= match.start() + 1:
+            part += 1
+        if part < len(skipped) and skipped[part][0] <= match.start():
+            continue
         rule = _BY_MODEL[match[2]]
         if match.start() in hits or (match[1] and match[1] != rule["provider"].lower()):
             continue
