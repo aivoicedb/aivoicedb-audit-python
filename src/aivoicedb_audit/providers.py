@@ -25,7 +25,7 @@ _AFTER = re.compile(r"""\s*(?:\Z|[^\w\s"'`]|(?<=\n)|(?:if|else|or|and|as|for)\b)
 _IN_URL = re.compile(r"[?&]model=\Z")
 _URL_END = re.compile(r"""["'`&\s]|\Z""")
 _REST = re.compile(r"[ \t]*(?:#[^\n]*)?\r?(?:\n|\Z)")
-_KEY = re.compile(r"\s*(?:-\s+)?(?:export\s+)?[\w.-]+\s*[:=]\s*", re.ASCII)
+_KEY = re.compile(r"\s*(?:-\s+)?(?:(?:export|ENV)\s+)?[\w.-]+\s*[:=]\s*", re.ASCII)
 _ITEM = re.compile(r"\s*-\s+")
 _MODEL_LIST = re.compile(
     r"(?:^|\n)[ \t]*(?:-[ \t]+)?[\w.-]*model[\w.-]*[ \t]*:[ \t]*(?:#[^\n]*)?\r?\n(?:[ \t]*(?:-[ \t]|#)[^\n]*\n)*\Z",
@@ -58,7 +58,7 @@ def _is_value(text: str, start: int, end: int) -> bool:
 
 # Floor division looks like a // comment, and **/*.js looks like the start of a block comment.
 _TOKEN = re.compile(
-    r"""\"\"\"|\'\'\'|["'`]|(?<![*A-Za-z_])/\*(?!\.)|<!--"""
+    r"""\"\"\"|\'\'\'|```[^\n`]*|["'`]|(?<![*\w])/\*(?!\.)|<!--"""
     r"""|(?<!:)//(?![ \t]*(?:\d+[ \t]*[-+*/%]|(?:\d+|[A-Za-z_][\w.]*)[ \t]*[,)\]}]))[^\n]*|(?<![A-Za-z_.&/:=-])\#[^\n]*"""
     r"""|[{}()\[\],;]|\n[ \t]*(?:-[ \t]+)?|[\w$][\w$.@-]*(?:/[\w$.@-]+)*""",
     re.ASCII,
@@ -77,12 +77,12 @@ _TYPED = re.compile(
 )
 _BLOCK_TEXT = re.compile(r"[ \t]{0,20}[|>][-+\d]{0,2}[ \t]*(?:#[^\n]*)?(?=\r?\n|\n)", re.ASCII)
 _ROUTE = re.compile(r"(?::|-)[ \t]+\Z")
-_ROUTE_END = re.compile(r"/\*[ \t]*\r?(?:\n|\Z)")
+_ROUTE_END = re.compile(r"/\*(?:[ \t]+#[^\n]*|[ \t]*\r?)(?:\n|\Z)")
 _LINE_END = re.compile(r"[ \t]*(?:#[^\n]*)?\r?(?:\n|\Z)")
 _JSON_TEXT = re.compile(r"\s*[\[{]")
 _CHOSEN = re.compile(r"\?\s*\Z")
 _INDEXED = re.compile(r"[\w$)\]]", re.ASCII)
-_SETTING_NAME = re.compile(r"[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*\Z")
+_NO_VALUE = re.compile(r"(?:|null|~|str|string|[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*)\Z")
 # A plain word is a value only when it looks like one, or is all a YAML line holds. In code it is a variable.
 _PLAIN_VALUE = re.compile(r"openai-|11labs-|gpt-", re.IGNORECASE)
 _RETELL_WORDS = re.compile(r"openai-[a-z]|voice_model", re.IGNORECASE)
@@ -117,8 +117,8 @@ class _Block:
         self.beside: list[str] = []
 
     def add(self, name: str, index: int, value: str) -> None:
-        # os.getenv("VOICE_ID", ...) names a setting, not a voice or a model.
-        if _SETTING_NAME.match(value):
+        # os.getenv("VOICE_ID", ...) names a setting. Empty values and type names say nothing either.
+        if _NO_VALUE.match(value):
             return
         owner = self
         while owner.parent and owner.call and owner.key == name:
@@ -221,6 +221,11 @@ def _read(text: str) -> tuple[list[_Block], list[tuple[int, int]]]:
                 top = block.parent
         elif first in ",;":
             key = ""
+        elif token.startswith("```"):
+            # Each fenced example in Markdown is read on its own.
+            top = _Block("", None, 0)
+            blocks.append(top)
+            key = pending = ""
         elif token in ('"""', "'''"):
             close = text.find(token, at)
             if close >= 0:
@@ -240,7 +245,7 @@ def _read(text: str) -> tuple[list[_Block], list[tuple[int, int]]]:
                 value = text[at:stop]
                 # JSON inside a shell command or a template: read what is in it.
                 stop += 1
-                if first != '"' and _JSON_TEXT.match(value) and value[-20:].rstrip()[-1:] in ("]", "}"):
+                if first != '"' and _JSON_TEXT.match(value) and value.rstrip()[-1:] in ("]", "}"):
                     blocked[first] = stop
                     continue
                 at = stop
@@ -260,9 +265,9 @@ def _read(text: str) -> tuple[list[_Block], list[tuple[int, int]]]:
                     at, key = end, ""
                 continue
             name = key or (top.key if top.key == _LIST or top.call else "")
-            # Otherwise the setting may still follow, as in env.ID or "x".
+            # Otherwise the setting may still follow, as in env.ID or "x". Names used to look a value up do not count.
             whole = key and yaml and top.indent is not None and _LINE_END.match(text, stop)
-            if name and (quoted or whole or _PLAIN_VALUE.match(value)):
+            if name and ((quoted and (key or not top.call)) or whole or _PLAIN_VALUE.match(value)):
                 top.add(name, start + quoted, value)
     return blocks, skipped
 
