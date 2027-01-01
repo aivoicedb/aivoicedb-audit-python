@@ -1,0 +1,625 @@
+[
+ {
+  "text": "{\"model\": \"tts-1\"}",
+  "want": [
+   {
+    "value": "tts-1",
+    "provider": "OpenAI",
+    "line": 1,
+    "column": 12,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "A=1\r\nTTS_MODEL=tts-1-hd\r\n",
+  "want": [
+   {
+    "value": "tts-1-hd",
+    "provider": "OpenAI",
+    "line": 2,
+    "column": 11,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "A=1\r\nTTS_MODEL=tts-1-hd # legacy\r\n",
+  "want": [
+   {
+    "value": "tts-1-hd",
+    "provider": "OpenAI",
+    "line": 2,
+    "column": 11,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "model: gpt-realtime-mini # old\r\n",
+  "want": [
+   {
+    "value": "gpt-realtime-mini",
+    "provider": "OpenAI",
+    "line": 1,
+    "column": 8,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "RETELL_VOICE_ID=openai-Alloy # old\r\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 17,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "RETELL_VOICE_ID=openai-Alloy\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 17,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "model='openai/gpt-4o-mini-tts'",
+  "want": [
+   {
+    "value": "gpt-4o-mini-tts",
+    "provider": "OpenAI",
+    "line": 1,
+    "column": 8,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "model_id=\"sonic-turbo\"",
+  "want": [
+   {
+    "value": "sonic-turbo",
+    "provider": "Cartesia",
+    "line": 1,
+    "column": 11,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "{\"agent_name\":\"A\",\"voice_id\":\"openai-Alloy\",\"voice_model\":\"tts-1\"}",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 31,
+    "check": false
+   },
+   {
+    "value": "tts-1",
+    "provider": "Retell",
+    "line": 1,
+    "column": 60,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "{\"voice_id\":\"11labs-Adrian\",\"fallback_voice_ids\":[\"openai-Echo\"]}",
+  "want": [
+   {
+    "value": "openai-Echo",
+    "provider": "Retell",
+    "line": 1,
+    "column": 52,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "{\"fallback_voice_ids\":[\"cartesia-Cimo\",\"openai-Echo\"]}",
+  "want": [
+   {
+    "value": "openai-Echo",
+    "provider": "Retell",
+    "line": 1,
+    "column": 41,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "{\"voice_id\":\"openai-Alloy\"}",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 14,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "{\"voice_model\":\"tts-1\"}",
+  "want": [
+   {
+    "value": "tts-1",
+    "provider": "Retell",
+    "line": 1,
+    "column": 17,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "[{\"agent_name\":\"TTS\",\"voice_id\":\"openai-Alloy\",\"response_engine\":{\"type\":\"retell-llm\",\"model\":\"gpt-4o\"}},{\"agent_name\":\"S2S\",\"voice_id\":\"openai-Marin\",\"response_engine\":{\"type\":\"retell-llm\",\"s2s_model\":\"gpt-realtime-2.1\"}}]",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 34,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "[{\"agent_name\":\"TTS\",\"voice_id\":\"openai-Alloy\",\"response_engine\":{\"type\":\"retell-llm\",\"model\":\"gpt-4o\"}},{\"agent_name\":\"S2S\",\"voice_id\":\"openai-Alloy\",\"response_engine\":{\"type\":\"retell-llm\",\"s2s_model\":\"gpt-realtime-2.1\"}}]",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 34,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "[{\"agent_name\":\"TTS\",\"voice_id\":\"openai-Alloy\",\"voice_model\":\"tts-1\"},{\"agent_name\":\"S2S\",\"voice_id\":\"openai-Marin\",\"response_engine\":{\"type\":\"retell-llm\",\"s2s_model\":\"gpt-realtime-2.1\"}}]",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 34,
+    "check": false
+   },
+   {
+    "value": "tts-1",
+    "provider": "Retell",
+    "line": 1,
+    "column": 63,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "{\"agent_name\":\"TTS\",\"voice_id\":\"openai-Alloy\",\"response_engine\":{\"type\":\"retell-llm\",\"model\":\"gpt-4o\"}}\n{\"voice_id\":\"openai-Marin\",\"response_engine\":{\"type\":\"retell-llm\",\"s2s_model\":\"gpt-realtime-2.1\"}}\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 33,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "# s2s_model: \"gpt-realtime-2.1\"\nagent = {\"voice_id\": \"openai-Alloy\"}\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 2,
+    "column": 23,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "[{\"agent_name\":\"A\",\"voice_id\":\"openai-Alloy\",\"response_engine\":{\"type\":\"retell-llm\",\"model\":\"gpt-4o\"},\"prompt\":\"openai-Alloy\"}]",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 32,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "client.agent.update(\"a\", { voice_id: \"openai-Alloy\", response_engine: { model: \"gpt-4o\" } });\nclient.agent.update(\"b\", { voice_id: \"openai-Alloy\", response_engine: { s2s_model: \"gpt-realtime-2.1\" } });\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 39,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "client.agent.create(\n    voice_id=\"openai-Alloy\",\n    response_engine={\"type\": \"retell-llm\", \"llm_id\": \"x\"},\n)\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 2,
+    "column": 15,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "{\"voice_id\":\"openai-Marin\",\"voice_model\":\"tts-1\",\"response_engine\":{\"type\":\"retell-llm\",\"s2s_model\":\"gpt-realtime-2.1\"}}",
+  "want": [
+   {
+    "value": "openai-Marin",
+    "provider": "Retell",
+    "line": 1,
+    "column": 14,
+    "check": true
+   },
+   {
+    "value": "tts-1",
+    "provider": "Retell",
+    "line": 1,
+    "column": 43,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "{\"metadata\":{\"model\":\"gpt-realtime-2.1\"},\"voice_id\":\"openai-Alloy\",\"response_engine\":{\"type\":\"retell-llm\",\"model\":\"gpt-4o\"}}",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 54,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "voice_id: openai-Alloy\nvoice_model: tts-1\nfallback_voice_ids:\n  - openai-Echo\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 11,
+    "check": false
+   },
+   {
+    "value": "tts-1",
+    "provider": "Retell",
+    "line": 2,
+    "column": 14,
+    "check": false
+   },
+   {
+    "value": "openai-Echo",
+    "provider": "Retell",
+    "line": 4,
+    "column": 5,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "voice_id: 11labs-Adrian\r\nfallback_voice_ids:\r\n- cartesia-Cimo\r\n- openai-Echo # old\r\n",
+  "want": [
+   {
+    "value": "openai-Echo",
+    "provider": "Retell",
+    "line": 4,
+    "column": 3,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "agents:\n  - voice_id: openai-Alloy\n    response_engine:\n      model: gpt-4o\n  - voice_id: openai-Marin\n    response_engine:\n      s2s_model: gpt-realtime-2.1\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 2,
+    "column": 15,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "models:\n  - tts-1\n",
+  "want": [
+   {
+    "value": "tts-1",
+    "provider": "OpenAI",
+    "line": 2,
+    "column": 5,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "models:\n  - gpt-4o\n  - \"sonic-2\"\n",
+  "want": [
+   {
+    "value": "sonic-2",
+    "provider": "Cartesia",
+    "line": 3,
+    "column": 6,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "const m = x ?? \"tts-1\";",
+  "want": [
+   {
+    "value": "tts-1",
+    "provider": "OpenAI",
+    "line": 1,
+    "column": 17,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "return \"tts-1\"\n",
+  "want": [
+   {
+    "value": "tts-1",
+    "provider": "OpenAI",
+    "line": 1,
+    "column": 9,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "say --model \"tts-1\" --out a.mp3",
+  "want": [
+   {
+    "value": "tts-1",
+    "provider": "OpenAI",
+    "line": 1,
+    "column": 14,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "M = [\n    \"tts-1\",\n    \"sonic-2\",\n]",
+  "want": [
+   {
+    "value": "tts-1",
+    "provider": "OpenAI",
+    "line": 2,
+    "column": 6,
+    "check": false
+   },
+   {
+    "value": "sonic-2",
+    "provider": "Cartesia",
+    "line": 3,
+    "column": 6,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "const m = hd ? \"tts-1-hd\" : \"tts-1\";",
+  "want": [
+   {
+    "value": "tts-1-hd",
+    "provider": "OpenAI",
+    "line": 1,
+    "column": 17,
+    "check": false
+   },
+   {
+    "value": "tts-1",
+    "provider": "OpenAI",
+    "line": 1,
+    "column": 30,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "{\"prompt\":\"Press # to exit or // to stop\",\"model\":\"tts-1\"}",
+  "want": [
+   {
+    "value": "tts-1",
+    "provider": "OpenAI",
+    "line": 1,
+    "column": 52,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "a = \"tts-1\"  # old",
+  "want": [
+   {
+    "value": "tts-1",
+    "provider": "OpenAI",
+    "line": 1,
+    "column": 6,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "<option value=\"tts-1\">",
+  "want": [
+   {
+    "value": "tts-1",
+    "provider": "OpenAI",
+    "line": 1,
+    "column": 16,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "f(\"tts-1\") if x else g(\"gpt-realtime\")",
+  "want": [
+   {
+    "value": "tts-1",
+    "provider": "OpenAI",
+    "line": 1,
+    "column": 4,
+    "check": false
+   },
+   {
+    "value": "gpt-realtime",
+    "provider": "OpenAI",
+    "line": 1,
+    "column": 25,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "We used tts-1 before.",
+  "want": []
+ },
+ {
+  "text": "`tts-1`",
+  "want": []
+ },
+ {
+  "text": "# old: `tts-1`",
+  "want": []
+ },
+ {
+  "text": "\"gpt-realtime-2.1\"",
+  "want": []
+ },
+ {
+  "text": "\"gpt-realtime-2.1-mini\"",
+  "want": []
+ },
+ {
+  "text": "\"sonic-3.6\"",
+  "want": []
+ },
+ {
+  "text": "\"sonic-3-2026-01-12\"",
+  "want": []
+ },
+ {
+  "text": "\"https://example.com/tts-1\"",
+  "want": []
+ },
+ {
+  "text": "\"my-tts-1\"",
+  "want": []
+ },
+ {
+  "text": "\"tts-1-extra\"",
+  "want": []
+ },
+ {
+  "text": "{\"agent_name\":\"L\",\"voice_id\":\"openai-Marin\",\"response_engine\":{\"type\":\"retell-llm\",\"s2s_model\":\"gpt-realtime-2.1\"}}",
+  "want": []
+ },
+ {
+  "text": "{\"voice_id\":\"openai-Pearl\"}",
+  "want": []
+ },
+ {
+  "text": "{\"voice_id\":\"openai-Marin\",\"response_engine\":{\"s2s_model\":\"GPT-Realtime-2.1\"}}",
+  "want": []
+ },
+ {
+  "text": "{\"agent_override\":{\"agent\":{\"voice_id\":\"openai-Marin\"},\"retell_llm\":{\"s2s_model\":\"gpt-realtime-2.1\"}}}",
+  "want": []
+ },
+ {
+  "text": "const s2s = { voice_id: \"openai-Marin\", response_engine: { s2s_model: \"gpt-realtime-2.1\" } };\nconst other = { voice_id: \"11labs-Adrian\", response_engine: { model: \"gpt-4o\" } };\n",
+  "want": []
+ },
+ {
+  "text": "# Do not use \"tts-1\" anymore\n",
+  "want": []
+ },
+ {
+  "text": "// Migrated from 'tts-1-hd' to 'gpt-realtime-2.1-mini'\n",
+  "want": []
+ },
+ {
+  "text": "We replaced \"sonic-2\" last week.\n",
+  "want": []
+ },
+ {
+  "text": "// model: \"tts-1\"\n",
+  "want": []
+ },
+ {
+  "text": "x = 1  # was \"tts-1\"\n",
+  "want": []
+ },
+ {
+  "text": "\"tts-1\" is gone.\n",
+  "want": []
+ },
+ {
+  "text": "{\"a\": \"cartesia/tts-1\", \"b\": \"openai/sonic-2\"}",
+  "want": []
+ },
+ {
+  "text": "voice_id: \"openai-Alloy'\nvoice_model: \"tts-1'\n",
+  "want": []
+ },
+ {
+  "text": "Notes:\n- tts-1\n",
+  "want": []
+ },
+ {
+  "text": "// voice_id: \"openai-Alloy\"\n",
+  "want": []
+ },
+ {
+  "text": "agent.voice_id = \"openai-Marin\"\nagent.s2s_model = \"gpt-realtime-2.1\"\n",
+  "want": []
+ },
+ {
+  "text": "paths:\n  - /*.js\nmodel: tts-1\nvoice_id: openai-Alloy\n",
+  "want": [
+   {
+    "value": "tts-1",
+    "provider": "OpenAI",
+    "line": 3,
+    "column": 8,
+    "check": false
+   },
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 4,
+    "column": 11,
+    "check": false
+   }
+  ]
+ }
+]

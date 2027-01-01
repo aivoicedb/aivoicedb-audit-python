@@ -185,15 +185,17 @@ def main(argv: list[str] | None = None) -> int:
                 f"{f['file']}:{f['line']}:{f['column']} {f['value']} {verb} {f['date_label']}"
                 f" ({f['provider']}). Move to {f['move_to']}."
             )
-            if f["rule"] not in explained:
-                explained.add(f["rule"])
-                print(f"    {f['note']} {f['source']}")
+            if (f["rule"], f["note"]) not in explained:
+                explained.add((f["rule"], f["note"]))
+                print(f"    {f['note']} {f.get('guide_url', f['source'])}")
         if not args.strict:
             print("These do not change the exit code. Add --strict to fail on them.")
     left = {f["voice_id"] for f in findings if not f["fixed"]} | {f["value"] for f in shutdowns}
     if len(left) >= 3 and not os.environ.get("CI"):
-        print("\nWant it done for you? AIVoiceDB sells a flat-price migration pull request:")
-        print("https://aivoicedb.com/services?for=dec31_migration_audit&src=cli-report")
+        print(
+            "\nWant it done for you? AIVoiceDB sells a flat-price migration pull request: "
+            "https://aivoicedb.com/services?for=dec31_migration_audit&src=cli-report"
+        )
     return code
 
 
