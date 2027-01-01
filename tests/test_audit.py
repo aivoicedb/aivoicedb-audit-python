@@ -105,6 +105,22 @@ def test_fix_still_exits_1_when_a_person_must_choose(tmp_path, capsys):
     assert "changed to Talia" in out and "Choose one yourself" in out
 
 
+def test_the_scan_prints_one_tagged_fix_link_per_id_and_no_local_data(tmp_path, capsys):
+    source = tmp_path / "private-name.py"
+    ids = list(audit._IDS)
+    source.write_text("\n".join([*ids, ids[0] + " # secret-marker"]), encoding="utf-8")
+    assert main([str(source)]) == 1
+    out = capsys.readouterr().out
+    links = re.findall(r"^  \S.* (https://\S+)$", out, re.MULTILINE)
+    assert set(links) == {item["guide"] + "?src=py-report" for item in audit._IDS.values()}
+    assert len(links) == len(set(links))
+    assert "secret-marker" not in out
+    assert not any("private" in link for link in re.findall(r"https://\S+", out))
+    source.write_text("voice = 'OZ0L6eISlOejga3XjDFt'", encoding="utf-8")
+    assert main([str(source)]) == 0
+    assert "https://" not in capsys.readouterr().out
+
+
 def test_links_are_not_followed(tmp_path):
     real = tmp_path / "real.txt"
     real.write_text(SARAH)

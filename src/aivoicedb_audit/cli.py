@@ -18,6 +18,8 @@ SKIP_DIRS = {
     ".git", ".hg", ".next", ".tox", ".venv", "__pycache__", "build", "dist",
     "node_modules", "site-packages", "venv",
 }  # fmt: skip
+# Only this fixed tag is added to links, so AIVoiceDB can count visits from this tool.
+SOURCE = "?src=py-report"
 CALLUM = "5OSluWlAJntR1KG2pWaB"
 MAX_BYTES = 2 * 1024 * 1024
 
@@ -88,10 +90,10 @@ def describe(item: dict[str, Any]) -> str:
     if item["status"] == "rerouted":
         return f"already returns a different voice, {item['now_returns']}. Choose one yourself"
     if item["replacement_id"] is None:
-        return "expires December 31, 2026. No replacement is listed, so choose one yourself"
+        return "had a December 31, 2026 expiry date. No replacement is listed, so choose one yourself"
     if item["status"] == "broken":
         return f"returns voice_not_found. Use {new}"
-    return f"expires December 31, 2026. Use {new}"
+    return f"had a December 31, 2026 expiry date. Use {new}"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -173,7 +175,9 @@ def main(argv: list[str] | None = None) -> int:
     print(summary)
     if findings:
         print("The replacements are Voice Library voices, which need a paid ElevenLabs plan over the API.")
-        print("Listen before you switch: https://aivoicedb.com/dec-31")
+        print("Listen before you switch. How to fix each one:")
+        for guide, name in {f["guide"]: f["name"].split()[0] for f in findings}.items():
+            print(f"  {name:<9} {guide}{SOURCE}")
     if shutdowns:
         print(
             f"\nOther speech models and voices with a shutdown date: {len(shutdowns)}. Nothing is changed for you."
@@ -187,14 +191,15 @@ def main(argv: list[str] | None = None) -> int:
             )
             if (f["rule"], f["note"]) not in explained:
                 explained.add((f["rule"], f["note"]))
-                print(f"    {f['note']} {f.get('guide_url', f['source'])}")
+                link = f["guide_url"] + SOURCE if "guide_url" in f else f["source"]
+                print(f"    {f['note']} {link}")
         if not args.strict:
             print("These do not change the exit code. Add --strict to fail on them.")
     left = {f["voice_id"] for f in findings if not f["fixed"]} | {f["value"] for f in shutdowns}
     if len(left) >= 3 and not os.environ.get("CI"):
         print(
             "\nWant it done for you? AIVoiceDB sells a flat-price migration pull request: "
-            "https://aivoicedb.com/services?for=dec31_migration_audit&src=cli-report"
+            "https://aivoicedb.com/services?for=dec31_migration_audit&src=py-report"
         )
     return code
 

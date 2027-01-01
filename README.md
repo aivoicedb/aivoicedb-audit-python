@@ -15,10 +15,16 @@ uvx aivoicedb-audit .
 Or install it with `pip install aivoicedb-audit`.
 
 ```text
-app/tts.py:12:13 Sarah EXAVITQu4vr4xnSDxMaL expires December 31, 2026. Use Talia OZ0L6eISlOejga3XjDFt
+app/tts.py:12:13 Sarah EXAVITQu4vr4xnSDxMaL had a December 31, 2026 expiry date. Use Talia OZ0L6eISlOejga3XjDFt
 app/tts.py:19:13 Rachel 21m00Tcm4TlvDq8ikWAM already returns a different voice, Janet. Choose one yourself
 2 files scanned, 2 old IDs found
+The replacements are Voice Library voices, which need a paid ElevenLabs plan over the API.
+Listen before you switch. How to fix each one:
+  Sarah     https://aivoicedb.com/replace/sarah?src=py-report
+  Rachel    https://aivoicedb.com/fix/21m00Tcm4TlvDq8ikWAM?src=py-report
 ```
+
+Opening a link is optional. The fixed `?src=py-report` tag tells us the visit came from this tool. Links never contain your file names or code.
 
 | Command | What it does |
 | --- | --- |
@@ -42,7 +48,7 @@ Add this to `.pre-commit-config.yaml` to block commits while old IDs remain:
 ```yaml
 repos:
   - repo: https://github.com/aivoicedb/aivoicedb-audit-python
-    rev: v0.1.1
+    rev: v0.2.1
     hooks:
       - id: aivoicedb-audit
 ```
@@ -80,6 +86,6 @@ voice["voice_id"], voice["words_per_minute"]  # ('egdQA558M1sKeWXK6DIf', 206)
 
 AIVoiceDB is independent and not affiliated with ElevenLabs. It creates and promotes some catalog voices and may earn rewards when you use those voices.
 
-There is an npm version too: `npx aivoicedb-audit .`. The full table is at [aivoicedb.com/dec-31](https://aivoicedb.com/dec-31).
+There is an npm version too: `npx aivoicedb-audit .`. See the [live status and replacement table](https://aivoicedb.com/dec-31), [what older IDs return today](https://aivoicedb.com/legacy-voices) and [how to fix `voice_not_found` by framework](https://aivoicedb.com/errors).
 
 MIT license.

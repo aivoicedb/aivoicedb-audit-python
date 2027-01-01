@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "aivoicedb-audit"
-version = "0.2.0"
+version = "0.2.1"
 description = "Find retired ElevenLabs voice IDs and OpenAI, Cartesia and Retell speech models with a shutdown date. Runs offline."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -25,7 +25,10 @@ dependencies = []
 aivoicedb-audit = "aivoicedb_audit.cli:main"
 
 [project.urls]
-Homepage = "https://aivoicedb.com/dec-31"
+Homepage = "https://aivoicedb.com/migrate"
+"Live voice status" = "https://aivoicedb.com/dec-31"
+"Fix voice_not_found" = "https://aivoicedb.com/voice-not-found"
+"What old IDs return" = "https://aivoicedb.com/legacy-voices"
 Source = "https://github.com/aivoicedb/aivoicedb-audit-python"
 
 [tool.hatch.build.targets.wheel]
