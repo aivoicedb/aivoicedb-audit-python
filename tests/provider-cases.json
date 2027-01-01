@@ -1004,5 +1004,24 @@
     "check": false
    }
   ]
+ },
+ {
+  "text": "﻿model: tts-1\nRETELL_VOICE_ID=openai-Alloy\n",
+  "want": [
+   {
+    "value": "tts-1",
+    "provider": "OpenAI",
+    "line": 1,
+    "column": 9,
+    "check": false
+   },
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 2,
+    "column": 17,
+    "check": false
+   }
+  ]
  }
 ]

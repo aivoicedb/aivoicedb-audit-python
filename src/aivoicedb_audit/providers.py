@@ -298,8 +298,9 @@ def find_shutdowns(text: str, today: str | None = None) -> list[dict[str, Any]]:
     Nothing here is ever changed by ``--fix``.
     """
     today = today or datetime.now(timezone.utc).date().isoformat()
-    if text.startswith("\ufeff"):
-        text = " " + text[1:]
+    # Windows editors may start a file with an invisible mark. It still counts as a column.
+    mark = text.startswith("\ufeff")
+    text = text[mark:]
     models = list(_MODEL.finditer(text))
     if not models and not _RETELL_WORDS.search(text):
         return []
@@ -332,7 +333,7 @@ def find_shutdowns(text: str, today: str | None = None) -> list[dict[str, Any]]:
         found.append(
             {
                 "line": line,
-                "column": index - seen + 1,
+                "column": index - seen + 1 + (mark and line == 1),
                 "provider": rule["provider"],
                 "value": value,
                 "rule": rule["id"],
