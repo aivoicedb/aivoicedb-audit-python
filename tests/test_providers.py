@@ -55,14 +55,17 @@ def test_a_large_file_is_read_quickly(end):
     start = time.perf_counter()
     body = "[" + ('{"model":"tts-1","voice_id":"openai-Alloy"},' + end) * 40000 + "{}]"
     assert len(audit.find_shutdowns(body)) == 80000
-    assert time.perf_counter() - start < 10
+    assert time.perf_counter() - start < 5
 
 
-@pytest.mark.parametrize("bit", ["/* ", '\\"', "\\`", "'", "{", "# ", "a: |\n", '""" ', "x: "])
-def test_odd_input_stays_fast(bit):
+@pytest.mark.parametrize(
+    "bit", ["/* ", '\\"', "\\`", "'", "{", "# ", "a: |\n", '""" ', "x: ", "'{" + "\\'{" * 9 + "' ", "<!-- "]
+)
+@pytest.mark.parametrize("wrap", ["", "`{", "'{"])
+def test_odd_input_stays_fast(bit, wrap):
     start = time.perf_counter()
-    audit.find_shutdowns(bit * 200000 + " voice_model")
-    assert time.perf_counter() - start < 10
+    audit.find_shutdowns(wrap + bit * (300_000 // len(bit)) + "}" + wrap[:1] + " voice_model")
+    assert time.perf_counter() - start < 5
 
 
 def test_guide_link_and_notes(tmp_path, capsys):

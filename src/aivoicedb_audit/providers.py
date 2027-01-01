@@ -58,9 +58,9 @@ def _is_value(text: str, start: int, end: int) -> bool:
 
 # Floor division looks like a // comment, and **/*.js looks like the start of a block comment.
 _TOKEN = re.compile(
-    r"""\"\"\"|\'\'\'|["'`]|(?<![*\w])/\*(?!\.)"""
-    r"""|(?<!:)//(?![ \t]*(?:\d+|[A-Za-z_][\w.]*)[ \t]*[,)\]}])[^\n]*|(?<![\w.&/:=-])\#[^\n]*"""
-    r"""|[{}()\[\],;]|\n[ \t]*(?:-[ \t]+)?|[\w$][\w$./@-]*""",
+    r"""\"\"\"|\'\'\'|["'`]|(?<![*A-Za-z_])/\*(?!\.)|<!--"""
+    r"""|(?<!:)//(?![ \t]*(?:\d+[ \t]*[-+*/%]|(?:\d+|[A-Za-z_][\w.]*)[ \t]*[,)\]}]))[^\n]*|(?<![A-Za-z_.&/:=-])\#[^\n]*"""
+    r"""|[{}()\[\],;]|\n[ \t]*(?:-[ \t]+)?|[\w$][\w$.@-]*(?:/[\w$.@-]+)*""",
     re.ASCII,
 )
 _BODY = {
@@ -75,12 +75,16 @@ _TYPED = re.compile(
     r"(?:\s?\|\s?[A-Za-z_]\w*){0,5}\s{0,20}=(?![=>])",
     re.ASCII,
 )
-_BLOCK_TEXT = re.compile(r"[ \t]{0,20}[|>][-+\d]{0,2}[ \t]*\r?(?=\n)", re.ASCII)
+_BLOCK_TEXT = re.compile(r"[ \t]{0,20}[|>][-+\d]{0,2}[ \t]*(?:#[^\n]*)?(?=\r?\n|\n)", re.ASCII)
+_ROUTE = re.compile(r"(?::|-)[ \t]+\Z")
+_ROUTE_END = re.compile(r"/\*[ \t]*\r?(?:\n|\Z)")
+_LINE_END = re.compile(r"[ \t]*(?:#[^\n]*)?\r?(?:\n|\Z)")
 _JSON_TEXT = re.compile(r"\s*[\[{]")
 _CHOSEN = re.compile(r"\?\s*\Z")
 _INDEXED = re.compile(r"[\w$)\]]", re.ASCII)
-_SETTING_NAME = re.compile(r"[A-Z_]+\Z")
-_PLAIN_VALUE = re.compile(r"openai-|gpt-", re.IGNORECASE)
+_SETTING_NAME = re.compile(r"[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*\Z")
+# A plain word is a value only when it looks like one, or is all a YAML line holds. In code it is a variable.
+_PLAIN_VALUE = re.compile(r"openai-|11labs-|gpt-", re.IGNORECASE)
 _RETELL_WORDS = re.compile(r"openai-[a-z]|voice_model", re.IGNORECASE)
 _MODEL_HOME = {
     *("response_engine", "retell_llm", "conversation_flow", "model_config"),
@@ -113,13 +117,14 @@ class _Block:
         self.beside: list[str] = []
 
     def add(self, name: str, index: int, value: str) -> None:
+        # os.getenv("VOICE_ID", ...) names a setting, not a voice or a model.
+        if _SETTING_NAME.match(value):
+            return
         owner = self
         while owner.parent and owner.call and owner.key == name:
             owner = owner.parent
         if _VOICE_KEY.match(name):
-            # os.getenv("VOICE_ID", ...) names a setting, not a voice.
-            if not _SETTING_NAME.match(value):
-                owner.mains.append((index, value))
+            owner.mains.append((index, value))
         elif name == _LIST:
             while owner.parent and owner.key == name:
                 owner = owner.parent
@@ -157,7 +162,8 @@ def _read(text: str) -> tuple[list[_Block], list[tuple[int, int]]]:
     skipped: list[tuple[int, int]] = []
     blocked = {'"': 0, "'": 0, "`": 0}
     key = pending = ""
-    closes = True
+    yaml = False
+    unclosed: set[str] = set()
     at = 0
 
     def enter(name: str, indent: int | None, call: bool = False) -> _Block:
@@ -185,13 +191,21 @@ def _read(text: str) -> tuple[list[_Block], list[tuple[int, int]]]:
             else:
                 top.list_key = ""
             pending = ""
-        elif token == "/*":
-            close = text.find("*/", at) if closes else -1
+        elif token in ("/*", "<!--"):
+            if (
+                # path: /* is a route in YAML.
+                top.indent is not None
+                and _ROUTE_END.match(text[start : start + 40])
+                and _ROUTE.search(text[max(0, start - 20) : start])
+            ):
+                continue
+            closer = "*/" if token == "/*" else "-->"
+            close = -1 if token in unclosed else text.find(closer, at)
             if close < 0:
-                closes = False
+                unclosed.add(token)
             else:
                 skipped.append((start, close))
-                at = close + 2
+                at = close + len(closer)
         elif first == "#" or token.startswith("//"):
             skipped.append((start, at))
         elif first in "{([":
@@ -225,9 +239,10 @@ def _read(text: str) -> tuple[list[_Block], list[tuple[int, int]]]:
                     continue
                 value = text[at:stop]
                 # JSON inside a shell command or a template: read what is in it.
-                if first != '"' and _JSON_TEXT.match(value):
-                    continue
                 stop += 1
+                if first != '"' and _JSON_TEXT.match(value) and value[-20:].rstrip()[-1:] in ("]", "}"):
+                    blocked[first] = stop
+                    continue
                 at = stop
             elif text[start - 1] in "\"'`":
                 # A word right after a quote is the rest of a string that was never closed.
@@ -236,6 +251,7 @@ def _read(text: str) -> tuple[list[_Block], list[tuple[int, int]]]:
             colon = _TYPED.match(text, stop) or _IS_KEY.match(text, stop)
             if colon and not _CHOSEN.search(text[max(0, start - 20) : start]):
                 key, pending, at = value.rsplit(".", 1)[-1], "", colon.end()
+                yaml = text[at - 1] == ":"
                 plain = _BLOCK_TEXT.match(text, at) if top.indent is not None else None
                 if plain and top.indent is not None:
                     # prompt: | starts plain text that runs until the indentation ends.
@@ -244,9 +260,9 @@ def _read(text: str) -> tuple[list[_Block], list[tuple[int, int]]]:
                     at, key = end, ""
                 continue
             name = key or (top.key if top.key == _LIST or top.call else "")
-            # A plain word is a value in YAML. In code it is a variable, and the setting may still
-            # follow, as in env.ID or "x".
-            if name and (quoted or top.indent is not None or _PLAIN_VALUE.match(value)):
+            # Otherwise the setting may still follow, as in env.ID or "x".
+            whole = key and yaml and top.indent is not None and _LINE_END.match(text, stop)
+            if name and (quoted or whole or _PLAIN_VALUE.match(value)):
                 top.add(name, start + quoted, value)
     return blocks, skipped
 
@@ -282,6 +298,8 @@ def find_shutdowns(text: str, today: str | None = None) -> list[dict[str, Any]]:
     Nothing here is ever changed by ``--fix``.
     """
     today = today or datetime.now(timezone.utc).date().isoformat()
+    if text.startswith("\ufeff"):
+        text = " " + text[1:]
     models = list(_MODEL.finditer(text))
     if not models and not _RETELL_WORDS.search(text):
         return []

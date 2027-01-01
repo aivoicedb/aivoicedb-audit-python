@@ -869,5 +869,140 @@
  {
   "text": "\"wss://api.openai.com/v1/realtime?model=gpt-realtime-2.1\"",
   "want": []
+ },
+ {
+  "text": "const payload = `{\"input\": \"${text}\"}`;\n\nconst agent = {\n  voice_id: \"openai-Alloy\",\n  response_engine: { model: \"gpt-4o\" },\n};\n\n// old fallback: model = \"tts-1\"\nconsole.log(`Created agent ${agent.voice_id}`);\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 4,
+    "column": 14,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "const a = '{\"x\":1}'; const b = { voice_id: \"openai-Echo\" }; const c = 'ok';",
+  "want": [
+   {
+    "value": "openai-Echo",
+    "provider": "Retell",
+    "line": 1,
+    "column": 45,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "x = s.split('[')\nagent = {\"voice_id\": \"openai-Alloy\"}\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 2,
+    "column": 23,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "const voice_id = process.env.VOICE_ID || \"openai-Marin\";\nconst s2s_model = \"gpt-realtime-2.1\";\n",
+  "want": []
+ },
+ {
+  "text": "voice_id = os.getenv(\"VOICE_ID\", \"openai-Marin\")\ns2s_model = \"gpt-realtime-2.1\"\n",
+  "want": []
+ },
+ {
+  "text": "agent = {\"voice_id\": os.getenv(\"RETELL_VOICE_ID_1\", \"openai-Marin\"), \"response_engine\": {\"s2s_model\": \"gpt-realtime-2.1\"}}\n",
+  "want": []
+ },
+ {
+  "text": "<!-- <option value=\"tts-1\"> -->\n",
+  "want": []
+ },
+ {
+  "text": "const x = 1// model: \"tts-1\"\n",
+  "want": []
+ },
+ {
+  "text": "x = 1# model: \"tts-1\"\n",
+  "want": []
+ },
+ {
+  "text": "const x = 1/* model: \"tts-1\" */;\n",
+  "want": []
+ },
+ {
+  "text": "prompt: | # system prompt\n  model: tts-1\n  voice_id: openai-Alloy\n",
+  "want": []
+ },
+ {
+  "text": "voice_id = \"openai-Alloy\"\nmodel = os.getenv(\"MODEL\")\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 13,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "routes:\n  - path: /*\n    model: tts-1\n    voice_id: openai-Alloy\nschedule: \"*/5 * * * *\"\n",
+  "want": [
+   {
+    "value": "tts-1",
+    "provider": "OpenAI",
+    "line": 3,
+    "column": 12,
+    "check": false
+   },
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 4,
+    "column": 15,
+    "check": false
+   }
+  ]
+ },
+ {
+  "text": "agent = {\"x\": 1# s2s_model: \"gpt-realtime-2.1\"\n, \"voice_id\": \"openai-Alloy\"}\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 2,
+    "column": 16,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "cfg = {\"a\": x // 2 + 1, \"voice_id\": \"openai-Alloy\"}\n",
+  "want": [
+   {
+    "value": "openai-Alloy",
+    "provider": "Retell",
+    "line": 1,
+    "column": 38,
+    "check": true
+   }
+  ]
+ },
+ {
+  "text": "﻿model: tts-1\n",
+  "want": [
+   {
+    "value": "tts-1",
+    "provider": "OpenAI",
+    "line": 1,
+    "column": 9,
+    "check": false
+   }
+  ]
  }
 ]
